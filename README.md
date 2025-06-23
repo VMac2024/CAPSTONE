@@ -1,10 +1,10 @@
-# CAPSTONE
+# CAPSTONE -
 
 This purpose of this website is to address the increasing need for environmental knowledge, by providing a collaborative sharing and knowledge platform. The intention is for anyone to have access to, and to share knowledge in the environmental and sustainability area.
 
 NOTE: this ReadMe file has been written from the perpective of use
 
-## BACKEND (React)
+## BACKEND (MySQL with Node.js)
 
 - Express – Node.js web framework
 - Sequelize – ORM for MySQL
@@ -15,7 +15,7 @@ NOTE: this ReadMe file has been written from the perpective of use
 - CORS – Cross-Origin Resource Sharing
 - Dotenv – Environment variable management
 
-## FRONTEND (Vite)
+## FRONTEND (React)
 
 - React v19 – UI Library
 - Vite – Lightning-fast development bundler
