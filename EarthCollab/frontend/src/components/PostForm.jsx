@@ -9,7 +9,7 @@ function PostForm() {
   const { currentUser } = useUserContext(); //get current user from userContext.
   const [form, setForm] = useState({ title: "", content: "" });
   const [file, setFile] = useState({ preview: "", data: "" });
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState({ message: "", severity: "" });
   const navigate = useNavigate();
 
   //categories to be moved out to a library.
@@ -38,13 +38,19 @@ function PostForm() {
   const handleSubmit = async (e) => {
     e.preventDefault(); //prevent default form action from taking effect until submitted.
     console.log("PostCheckUser:", currentUser);
-    if (!file.data) {
-      setStatus("Please add image to upload");
+
+    if (!currentUser) {
+      setStatus({ message: "You must Login to Post.", severity: "warning" });
       return;
     }
 
-    if (!currentUser) {
-      setStatus("You must Login to Post.");
+    if (!file.data) {
+      setStatus({ message: "Please add image to upload", severity: "warning" });
+      return;
+    }
+
+    if (!category) {
+      setStatus({ message: "Please select a category", severity: "warning" });
       return;
     }
 
@@ -73,8 +79,7 @@ function PostForm() {
       setStatus(response.data.result);
       setTimeout(() => navigate("/posts"), 2000);
     } catch (err) {
-      setStatus(err.message);
-      setStatus("Error, could not upload file: " + err.message);
+      setStatus({ message: err.response?.data?.message || "Error, could not upload file", severity: "error" });
       setTimeout(() => navigate("/posts"), 2000);
     }
   };
@@ -138,7 +143,6 @@ function PostForm() {
           required
           fullWidth
           id="content"
-          autoFocus
           label="Post Content"
           name="content"
           value={form.content}
@@ -146,12 +150,21 @@ function PostForm() {
         />
         {file.preview && <img src={file.preview} width="100" height="100" />}
         <input name="file" type="file" onChange={handleFileChange} />
-        <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }}>
+        <Button
+          type="submit"
+          fullWidth
+          variant="contained"
+          sx={{ mt: 3, mb: 2 }}
+          disabled={!currentUser || !file.data || !category || !form.title || !form.content}
+        >
           Submit
         </Button>
       </Box>
-      {status === 200 && <Alert severity="success">Post created</Alert>}
-      {status === 500 && <Alert severity="error">Post failed, please try again</Alert>}
+      {status.message && (
+        <Alert severity={status.severity} sx={{ mt: 2 }}>
+          {status.message}
+        </Alert>
+      )}
     </Container>
   );
 }
